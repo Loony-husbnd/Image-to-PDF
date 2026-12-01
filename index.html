@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 → PDF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>이미지 → PDF</h1>
+    <p class="sub">여러 장을 올리고 순서를 정하면 PDF 한 파일로 합쳐 줍니다. 모든 처리는 이 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다.</p>
+  </header>
+
+  <section id="drop" tabindex="0">
+    <input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+    <p><strong>이미지를 여기로 끌어놓거나</strong> <button id="pick" type="button">파일 선택</button></p>
+    <p class="hint">JPG · PNG · WebP · GIF · BMP · AVIF · HEIC 지원 / 붙여넣기(Ctrl+V)도 가능</p>
+  </section>
+
+  <section id="toolbar" hidden>
+    <span id="count"></span>
+    <span class="spacer"></span>
+    <button id="sortName" type="button">파일명순 정렬</button>
+    <button id="reverse" type="button">순서 뒤집기</button>
+    <button id="clear" type="button" class="danger">전체 삭제</button>
+  </section>
+
+  <ul id="list"></ul>
+
+  <section id="make" hidden>
+    <label>파일 이름 <input id="name" type="text" value="images"> .pdf</label>
+    <label>페이지 크기 기준
+      <select id="dpi">
+        <option value="72">72dpi (픽셀=pt)</option>
+        <option value="96">96dpi</option>
+        <option value="150" selected>150dpi</option>
+        <option value="300">300dpi</option>
+      </select>
+    </label>
+    <button id="build" type="button" class="primary">PDF 만들기</button>
+    <div id="progress" hidden><div id="bar"></div><span id="ptext"></span></div>
+    <a id="dl" hidden></a>
+    <p class="hint">JPG와 일반 PNG는 재압축 없이 원본 그대로 삽입하고, 그 외 형식은 무손실로 변환합니다. 페이지 크기 설정은 화질(픽셀 수)에 영향을 주지 않습니다.</p>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="vendor/Sortable.min.js"></script>
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
